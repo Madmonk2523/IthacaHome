@@ -22,8 +22,8 @@ body[data-page="home"] .header:not(.is-condensed) .nav-desktop a:hover{backgroun
 .leasing-kicker{font-size:.74rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase;line-height:1.45;color:#805026;margin:0 0 14px}
 .cover-copy .leasing-kicker{color:var(--brass);display:flex;align-items:center;gap:11px}
 .cover-copy .leasing-kicker span{width:16px;height:1px;background:var(--brass)}
-.cover-copy h1{font:400 clamp(4rem,7.4vw,8.15rem)/.90 var(--display);letter-spacing:-.034em;margin:0}
-.cover-copy h1 em{color:var(--brass)}
+.cover-copy h1{color:#fffaf0;font:700 clamp(3rem,6.45vw,7rem)/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.045em;margin:0;overflow-wrap:anywhere;text-wrap:balance}
+.cover-copy h1 em{color:#ffe1a6;font-family:inherit;font-weight:inherit;letter-spacing:inherit}
 .cover-copy>p:not(.leasing-kicker){font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.55;color:#f2e5d6;max-width:34ch;margin:clamp(21px,3vw,33px) 0 22px}
 .cover-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem}
 .leasing-primary,.leasing-text{min-height:44px;display:inline-flex;align-items:center;font-size:.91rem;font-weight:750}
@@ -86,7 +86,7 @@ body[data-page="home"] .header:not(.is-condensed) .nav-desktop a:hover{backgroun
  html{scroll-padding-top:78px}
  .leasing-cover{grid-template-columns:1fr}
  .cover-copy{padding:33px 22px 29px}
- .cover-copy h1{font-size:clamp(3.45rem,12vw,5.45rem)}
+ .cover-copy h1{font-size:clamp(2.65rem,11vw,5.25rem)}
  .cover-copy h1 br{display:none}
  .cover-copy>p:not(.leasing-kicker){margin:13px 0}
  .cover-photo{min-height:clamp(185px,54vw,345px)}
@@ -150,7 +150,8 @@ body[data-page="home"] .header:not(.is-condensed) .nav-desktop a:hover{backgroun
 .local-nav a{display:inline-flex;min-height:42px;align-items:center;text-decoration:none;font-size:.87rem;font-weight:700;color:var(--wine)}
 .local-nav a:hover{text-decoration:underline;text-underline-offset:3px}
 .local-header .language-menu summary,.local-header .language-menu a{min-height:44px}
-.localized-home .cover-copy h1{font-size:clamp(3.2rem,6.45vw,7rem)}
+.localized-home .cover-copy h1{font-size:clamp(2.75rem,5.6vw,6.2rem);letter-spacing:-.025em}
+html[lang="zh-Hans"] .localized-home .cover-copy h1{font-family:"Noto Serif CJK SC","Songti SC","Microsoft YaHei",serif;line-height:1.18;letter-spacing:0}
 .localized-home .residence-compare{border-radius:12px}
 .local-mini-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
 .local-mini-gallery img{aspect-ratio:3/2}
@@ -172,7 +173,7 @@ body[data-page="home"] .header:not(.is-condensed) .nav-desktop a:hover{backgroun
 .localized-home .finder-row .leasing-text{min-width:0}
 .local-plan-note{max-width:45ch}
 @media(max-width:700px){
- .localized-home .cover-copy h1{font-size:clamp(3.1rem,10.2vw,5rem)}
+ .localized-home .cover-copy h1{font-size:clamp(2.5rem,9.3vw,4.7rem)}
  .localized-home .finder-row{flex-direction:column;gap:2px}
  .localized-home .finder-row .plan-row-actions{justify-content:start}
  .local-nav{gap:15px}
