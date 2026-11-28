@@ -1,0 +1,53 @@
+/* Ithaca Home — red, antique gold and warm ivory. */
+:root {
+  --x-ink:#401b25;--x-forest:#6c202e;--x-moss:#81273a;--x-cream:#faf5e9;
+  --x-paper:#fffdf7;--x-sand:#f0e5d2;--x-clay:#87263a;--x-clay-d:#702031;
+  --x-gold:#f0c570;--x-line:rgba(67,29,37,.20);--x-muted:#654d4c;--text:#421f26;
+  --x-shadow:0 26px 48px -28px rgba(62,20,30,.36);
+}
+body[data-page="home"] .header.is-condensed,.header{background:rgba(250,245,233,.97)}
+body[data-page="home"] .header:not(.is-condensed){background:#581b29;border-bottom:1px solid #c6965480}
+.x-hero{min-height:clamp(530px,78svh,800px)}
+.x-hero::before{background:linear-gradient(90deg,#391823ed 0%,#39182387 49%,#39182321 90%),linear-gradient(0deg,#391823a8,transparent 55%)}
+.x-hero h1{font-size:clamp(4rem,10vw,9rem);max-width:none}
+.x-hero .x-facts{background:#481923b5}
+.x-btn-light,.detail-hero .button,.bottom-call .button,.preview-leasing .button{background:#f0c570;color:#3f1822;border-color:#f0c570}
+.x-btn-light:hover,.detail-hero .button:hover,.bottom-call .button:hover,.preview-leasing .button:hover{background:#f8d991;color:#3f1822}
+.detail-hero::before{display:none}
+.x-hero-media img,.x-kicker,.x-hero h1,.x-lead,.x-actions,.x-facts{animation:none}
+.x-hero-media img{transform:none}
+.reading-progress,.x-scroll{display:none!important}
+.x-communities{padding-block:clamp(48px,7vw,105px)}
+.residence-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--x-line);background:var(--x-paper);border-radius:16px 16px 0 0;overflow:hidden}
+.residence-compare article+article{border-left:1px solid var(--x-line)}
+.residence-compare img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;display:block}
+.residence-body{padding:clamp(19px,3vw,39px)}
+.residence-body h3{font-size:clamp(2rem,4vw,3.2rem);line-height:1;margin:0 0 10px}
+.residence-body p,.residence-body li,.shared-strip p,.preview-leasing p{font-size:1rem;line-height:1.6}
+.residence-body ul{padding-inline-start:1.25rem;margin-block:.85rem 1rem}
+.residence-body li::marker{color:#85571c}
+.residence-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:700;color:var(--x-clay)}
+.shared-strip{padding:clamp(18px,3vw,32px);background:#6c202e;color:#fff8e8;border-radius:0 0 16px 16px}
+.shared-strip strong{font-size:1.02rem;color:#ffdb8e}.shared-strip p{margin:5px 0 0}
+.property-switch{display:flex;gap:.55rem;flex-wrap:wrap;margin:1rem 0 1.5rem}
+.property-switch a,.property-switch span{padding:.6rem .88rem;border:1px solid var(--x-line);border-radius:.35rem;font-size:.92rem;min-height:44px;display:inline-flex;align-items:center}
+.property-switch span{background:var(--x-clay);color:white}
+.preview-leasing h2{font-size:2rem;line-height:1.1}.preview-leasing p{margin:.85rem 0 1.4rem}
+@media(max-width:640px){
+  .residence-compare{grid-template-columns:1fr}
+  .residence-compare article+article{border-left:0;border-top:1px solid var(--x-line)}
+  .x-hero h1{font-size:clamp(3.6rem,13vw,5.2rem)}
+  .x-hero-inner{gap:25px;padding-top:105px}
+}
+.resident-reviews{background:#f3e8d6;padding-block:clamp(44px,6vw,78px)}
+.review-header{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.review-header h2{font-size:clamp(2.45rem,5vw,4.2rem);line-height:1;margin:.55rem 0}
+.review-header p{margin:0;color:var(--muted)}
+.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.resident-review{margin:0;padding:1rem 1.15rem;background:var(--x-paper);border:1px solid var(--x-line);border-radius:8px;min-width:0}
+.resident-stars{color:#82561d;letter-spacing:.12em}
+.resident-review blockquote{margin:.55rem 0;font-size:1.03rem;line-height:1.45}
+.resident-review figcaption{font-weight:700;font-size:.9rem}
+.resident-review figcaption span{color:var(--x-muted);font-weight:500}
+@media(max-width:850px){.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.review-grid{grid-template-columns:minmax(0,1fr)}}
