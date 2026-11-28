@@ -111,3 +111,69 @@ body[data-page="home"] .header:not(.is-condensed) .nav-desktop a:hover{backgroun
 .guide-promo p{margin:.5rem 0}
 .guide-promo .container>div{display:flex;flex-wrap:wrap;gap:0 1.15rem}
 @media(max-width:900px){.header .language-menu{margin-left:auto}}
+.floor-row-detailed:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:86px;gap:8px 22px;padding:12px 4px;scroll-margin-top:10px}
+.floor-row-detailed:target{background:#f0e1c8;outline:2px solid #b78442;outline-offset:3px}
+.floor-row-detailed h3{font:700 clamp(1rem,1.8vw,1.24rem)/1.3 var(--font);letter-spacing:0;color:var(--wine-deep);margin:0}
+.floor-row-detailed p{font-size:.88rem;line-height:1.45;margin:3px 0 0;color:var(--soft-ink)}
+.plan-row-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.plan-drawing-link,.plan-row-actions .floor-action{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;font-size:.85rem;font-weight:700;color:var(--wine);white-space:nowrap}
+.plan-drawing-link{background:var(--wine);color:var(--ivory);border:1px solid var(--wine);border-radius:4px;text-decoration:none}
+.plan-drawing-link:hover{background:var(--wine-deep)}
+.plan-row-actions .floor-action{text-decoration:underline;text-underline-offset:3px}
+.plan-viewer{inset:0;margin:auto;width:min(calc(100% - 22px),720px);max-height:calc(100dvh - 22px);overflow:auto;padding:0;border:1px solid var(--hair);border-radius:12px;background:var(--ivory);color:var(--wine-deep);overscroll-behavior:contain}
+.plan-viewer::backdrop{background:#260c12d4}
+.plan-viewer-head{position:sticky;top:0;background:var(--ivory);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1px solid var(--hair)}
+.plan-viewer-head h2{font:700 .93rem/1.4 var(--font);letter-spacing:0;margin:0}
+.plan-viewer-head form{margin:0}
+.plan-viewer-head button{font:700 .81rem var(--font);min-height:44px;padding:0 10px;background:transparent;border:1px solid var(--hair);color:var(--wine);border-radius:4px;cursor:pointer}
+.plan-viewer-image img{display:block;width:100%;height:auto;object-fit:contain}
+.plan-viewer-foot{margin:0;padding:12px 14px;font-size:.83rem}
+.plan-viewer-foot a{text-decoration:underline;color:var(--wine)}
+@media(max-width:560px){.floor-row-detailed:not([hidden]){grid-template-columns:1fr;gap:4px;padding-block:12px}.plan-row-actions{gap:8px}.plan-row-actions>a{padding-inline:8px}}
+.renting-steps,.campus-visit{padding-block:clamp(38px,6.5vw,85px);background:#f1e4cf}
+.renting-steps h2,.campus-visit h2{font:400 clamp(2.5rem,5vw,4.5rem)/1 var(--display);letter-spacing:-.02em;color:var(--wine-deep);margin:0 0 1.2rem}
+.renting-steps ol,.campus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px;margin:0;padding:0}
+.renting-steps ol{counter-reset:rent-step;list-style:none}
+.renting-steps li,.campus-grid article{padding-top:14px;border-top:1px solid #a9814e}
+.renting-steps li::before{counter-increment:rent-step;content:counter(rent-step,decimal-leading-zero);display:block;font-weight:750;color:#734a25;font-size:.75rem;margin:0 0 6px}
+.renting-steps h3,.campus-grid h3{font:700 1.04rem/1.35 var(--font);letter-spacing:0;margin:0;color:var(--wine-deep)}
+.renting-steps li p,.campus-grid p{font-size:.91rem;line-height:1.55;margin:.4em 0;color:var(--soft-ink);max-width:37ch}
+.campus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.renting-steps ol,.campus-grid{grid-template-columns:1fr}}
+.localized-home{background:var(--ivory);color:var(--wine-deep)}
+.localized-home[lang="zh-Hans"],html[lang="zh-Hans"] .localized-home{--display:"Noto Serif CJK SC","Songti SC",serif;--font:"Noto Sans CJK SC","PingFang SC",sans-serif}
+.local-header{background:var(--ivory);border-bottom:1px solid var(--hair);position:sticky;top:0;z-index:100}
+.local-header-line{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px}
+.local-brand{font:500 1.35rem var(--display);letter-spacing:.1em;color:var(--wine-deep);text-decoration:none}
+.local-brand span{color:#7e4a16}
+.local-nav{display:flex;align-items:center;gap:clamp(10px,3vw,32px);white-space:nowrap;overflow-x:auto;overscroll-behavior-inline:contain}
+.local-nav a{display:inline-flex;min-height:42px;align-items:center;text-decoration:none;font-size:.87rem;font-weight:700;color:var(--wine)}
+.local-nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.local-header .language-menu summary,.local-header .language-menu a{min-height:44px}
+.localized-home .cover-copy h1{font-size:clamp(3.2rem,6.45vw,7rem)}
+.localized-home .residence-compare{border-radius:12px}
+.local-mini-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+.local-mini-gallery img{aspect-ratio:3/2}
+.local-links{display:flex;align-items:center;flex-wrap:wrap;gap:0 1.2rem}
+.local-faq summary{padding:.7rem 0;cursor:pointer;font-weight:700}
+.local-faq details{border-top:1px solid var(--hair);max-width:48rem}
+.local-faq details p{padding-bottom:.75rem}
+.local-faq h2,.local-inquiry h2,.local-privacy h2{font:400 clamp(2.25rem,4.7vw,4rem)/1.12 var(--display);margin:0 0 1rem}
+.local-inquiry form{max-width:48rem;margin:1rem 0}
+.local-inquiry form label{color:var(--wine-deep)}
+.local-inquiry .form-feedback:empty{display:none}
+.local-inquiry{background:#f1e4cf}
+.local-footer{padding:23px 0 80px;background:var(--wine-deep);color:var(--ivory)}
+.local-footer .container{display:flex;flex-wrap:wrap;align-items:center;gap:12px 25px;font-size:.88rem}
+.local-footer a{color:var(--brass);text-decoration:underline;text-underline-offset:3px}
+.localized-home [id]{scroll-margin-top:27px}
+.localized-home .finder-row{align-items:start}
+.localized-home .finder-row .plan-row-actions{justify-content:end}
+.localized-home .finder-row .leasing-text{min-width:0}
+.local-plan-note{max-width:45ch}
+@media(max-width:700px){
+ .localized-home .cover-copy h1{font-size:clamp(3.1rem,10.2vw,5rem)}
+ .localized-home .finder-row{flex-direction:column;gap:2px}
+ .localized-home .finder-row .plan-row-actions{justify-content:start}
+ .local-nav{gap:15px}
+}

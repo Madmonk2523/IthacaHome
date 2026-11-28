@@ -1,24 +1,17 @@
 # IthacaHome — editorial residence website
 
-Static website for Plaza East Apartments & Townhouses and SummerHill Townhouses, East Hill, Ithaca, New York.
+Static website for Plaza East Apartments & Townhouses and Summerhill Townhouses, East Hill, Ithaca, New York.
 
-## Pages
-- `/` — cinematic homepage, property comparisons, interiors, location benefits, resident testimonial, FAQ
-- `/plaza-east.html` — Plaza East details, photo gallery, apartment and townhouse floor-plan types
-- `/summerhill.html` — SummerHill details, gallery and floor-plan types
-- `/neighborhood.html` — East Hill / Cornell location and transit
-- `/contact.html` — leasing inquiry form and contact details
-- `/privacy.html` — privacy information (owner review required)
+## Pages and leasing features
+- `/`: photo-led red-and-gold homepage, one floor-plan finder across both residences, reviews, and leasing FAQ.
+- `/plaza-east.html` and `/summerhill.html`: property photos, amenities, filterable layout types, original floor-plan drawings, and prefilled leasing links.
+- `/neighborhood.html`: East Hill, transportation, directions, Cornell, and Ithaca College.
+- `/contact.html`: tour or rental inquiry and direct leasing contact.
+- `/es.html`, `/fr.html`, `/pt.html`, and `/zh.html`: Full localized rental experiences in Spanish, French, Portuguese, and Simplified Chinese. Each version includes the layout finder and drawings, photo galleries, neighborhood details, FAQ, and inquiry form.
+- `/privacy.html`: privacy information for owner review.
+- `assets/leasing-chat.js` and `assets/leasing-chat.css`: On-page guide with fixed language packs for English, Spanish, French, Portuguese and Simplified Chinese. Fixed answers run locally; questions are not sent or stored. Its inquiry links carry only an allowlisted request type and layout preferences. It does not make bookings.
 
-## Design & accessibility
-- Custom responsive CSS in `assets/site.css`; behavior in `assets/site.js`
-- V14 visual system (`assets/v14.css`, layered over `assets/site.css`): full-bleed hero, ticker, forest-green, warm-stone and terracotta palette; image-led home and property pages; responsive navigation and mobile menu
-- Complete Home, property, Neighborhood and Contact links in the desktop/mobile navigation; every page is also linked from the footer directory
-- Homepage FAQ includes details checked against the former IthacaHome FAQ and supplied rental sheet; historical prices are not shown as current rates
-- Motion respects `prefers-reduced-motion`; progressive enhancement keeps content visible when JavaScript does not load
-- Responsive property galleries, floor-plan filters, inquiry form and keyboard-operable navigation
-- No emoji icons, no monogram, no geographic coordinate decorations
-- Photo assignments are unique across the six pages (32 placements, 32 distinct asset paths)
+See [Leasing content and launch checks](LEASING-CONTENT.md) for source notes and items to confirm before a domain switch.
 
 ## Location information
 - East Hill Plaza and the TCAT stop are about a three-minute walk away; Cornell is about a 15-minute walk or three-minute drive.
