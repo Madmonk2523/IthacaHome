@@ -14,6 +14,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle?.getAttribut
 if('IntersectionObserver' in window&&!reduce){const ob=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');ob.unobserve(entry.target)}}),{threshold:.09,rootMargin:'0px 0px -25px 0px'});$$('.reveal').forEach(el=>ob.observe(el))}else{$$('.reveal').forEach(el=>el.classList.add('visible'))}
 // Just a small amount of parallax on the large hero image. No motion on touch devices.
 const heroImg=$('.hero-picture .hero-photo');if(heroImg&&!reduce&&window.matchMedia('(hover:hover) and (min-width: 900px)').matches){let ticking=false;window.addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const rect=heroImg.parentElement.getBoundingClientRect();const offset=Math.max(-30,Math.min(30,-rect.top*.04));heroImg.style.transform=`translateY(${offset}px) scale(1.06)`;ticking=false})},{passive:true})}
+const finderFilters=$('.finder-filters');
+if(finderFilters){
+ const buttons=$$('[data-plan-filter]',finderFilters),rows=$$('[data-plan-beds]'),status=$('.finder-status');
+ const showPlans=key=>{let n=0;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.planFilter===key)));rows.forEach(row=>{row.hidden=key!=='all'&&row.dataset.planBeds!==key;if(!row.hidden)n++});status.textContent=n+' '+(n===1?'layout':'layouts')+(key==='all'?'':' · '+key+' bedrooms');};
+ finderFilters.hidden=false;buttons.forEach(b=>b.addEventListener('click',()=>showPlans(b.dataset.planFilter)));showPlans('all');
+}
 const chips=$$('.filter-chip');const floors=$$('.floor-row');
 function filterFloors(val){chips.forEach(b=>{let active=b.dataset.filter===val;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active))});floors.forEach(r=>r.hidden=val!=='all'&&r.dataset.beds!==val)}
 chips.forEach(chip=>chip.addEventListener('click',()=>filterFloors(chip.dataset.filter)));
@@ -32,6 +38,10 @@ document.addEventListener('keydown',e=>{if(!dialog?.open)return;if(e.key==='Arro
 $$('.gallery-item img').forEach(im=>im.addEventListener('error',()=>{im.classList.add('image-error');im.parentElement.hidden=true}));
 const form=$('#inquiry-form');
 if(form){const property=form.elements.property,bedrooms=form.elements.bedrooms,feedback=$('#form-feedback'),submit=$('.form-submit');const params=new URLSearchParams(location.search);const requestedProperty=params.get('property');const prop=requestedProperty==='SummerHill'?'Summerhill':requestedProperty,bed=params.get('bedrooms');if(['Plaza East','Summerhill','Either'].includes(prop))property.value=prop;if(['2','3','4'].includes(bed))bedrooms.value=bed;
+const layout=params.get('layout');const layoutMatch=layout?.match(/^(apartment|townhouse|residence)-(1\.5|2|2\.5|3|3\.5|4\.5)$/);
+if(layoutMatch&&['2','3','4'].includes(bed)&&['Plaza East','Summerhill'].includes(prop)&&!form.elements.message.value){
+ const [,kind,baths]=layoutMatch;form.elements.message.value='I’m interested in the '+bed+'-bedroom, '+baths+'-bath '+kind+'. Could you share current rent and availability?';
+}
 const syncBedrooms=()=>{const four=bedrooms.querySelector('option[value="4"]');four.disabled=property.value==='Summerhill';if(four.disabled&&bedrooms.value==='4')bedrooms.value=''};syncBedrooms();property.addEventListener('change',syncBedrooms);
 form.addEventListener('submit',async e=>{e.preventDefault();feedback.classList.remove('success');feedback.textContent='';if(location.protocol==='file:'){feedback.textContent='This offline preview cannot send an inquiry. Please use the leasing email above.';return}if(!form.checkValidity()){form.reportValidity();return}const data=Object.fromEntries(new FormData(form));submit.disabled=true;submit.textContent='Sending…';try{const response=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json().catch(()=>({}));if(!response.ok||result?.ok!==true)throw Error(result?.error||'We could not send your message. Please email rentals@ithacahome.com instead.');feedback.classList.add('success');feedback.textContent='Your message has been sent. The leasing team will follow up by email.';form.reset();syncBedrooms()}catch(err){feedback.textContent=err.message||'Unable to send. Please email rentals@ithacahome.com instead.'}finally{submit.disabled=false;submit.textContent='Send leasing inquiry'}})}
 $('#year')&&($('#year').textContent=new Date().getFullYear());
