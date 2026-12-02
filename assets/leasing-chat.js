@@ -87,6 +87,12 @@
     ["Ask leasing guide",["Preguntar a la guía de alquiler","Interroger le guide de location","Perguntar ao guia de locação","向租房指南提问"]],
     ["This guide doesn’t message leasing. Please don’t enter personal details.",["Esta guía no envía mensajes al equipo de alquiler. No introduzcas datos personales.","Ce guide n’envoie pas de message à l’équipe de location. Ne saisissez pas de données personnelles.","Este guia não envia mensagens à equipe de locação. Não informe dados pessoais.","本指南不会向租赁团队发送消息。请勿输入个人信息。"]],
     ["Start over",["Empezar de nuevo","Recommencer","Recomeçar","重新开始"]],
+    ["See this floor plan",["Ver este plano","Voir ce plan","Ver esta planta","查看此户型"]],
+    ["Open the 3D walkthrough",["Abrir la visita 3D","Ouvrir la visite 3D","Abrir a visita 3D","打开 3D 看房"]],
+    ["Ask for photos of the available home",["Pedir fotos de la vivienda disponible","Demander des photos du logement disponible","Pedir fotos do imóvel disponível","索取实际可租房源的照片"]],
+    ["This is the published layout and a representative 3D walkthrough. Ask leasing for photos of the exact home available for your dates.",["Este es el plano publicado y una visita 3D representativa. Pide al equipo fotos de la vivienda exacta disponible para tus fechas.","Voici le plan publié et une visite 3D représentative. Demandez à l’équipe des photos du logement exact disponible à vos dates.","Esta é a planta publicada e uma visita 3D representativa. Peça à equipe fotos do imóvel exato disponível para suas datas.","这里有公布的户型和代表性 3D 导览。请向租赁团队索取符合你入住日期的实际房源照片。"]],
+    ["Here is the layout listing. We don’t have a verified 3D walkthrough for this layout. Ask leasing for images of the actual home.",["Aquí está la ficha del plano. No tenemos una visita 3D verificada para esta distribución. Pide al equipo fotos de la vivienda exacta.","Voici la fiche du plan. Nous n’avons pas de visite 3D vérifiée pour cet agencement. Demandez à l’équipe des images du logement exact.","Aqui está a ficha da planta. Não temos uma visita 3D verificada para esta configuração. Peça à equipe imagens do imóvel exato.","这是该户型的信息。目前没有经核实的 3D 导览，请向租赁团队索取实际房源照片。"]],
+    ["Layout details",["Detalles del plano","Détails du plan","Detalhes da planta","户型详情"]],
     ["You",["Tú","Vous","Você","你"]],
     ["Please share contact details only on the leasing inquiry form. Nothing was sent.",["Comparte tus datos de contacto solo en el formulario de consulta. No se ha enviado nada.","Indiquez vos coordonnées uniquement dans le formulaire de demande. Rien n’a été envoyé.","Compartilhe seus dados de contato apenas no formulário de consulta. Nada foi enviado.","请只在租房咨询表中填写联系方式。尚未发送任何信息。"]]
   ]);
@@ -130,6 +136,31 @@
     if (['availability','tour','prices','leasing'].includes(intent)) params.set('intent',intent);
     const query=params.toString();
     return (lang==='en'?'./contact.html':localized)+(query ? '?'+query : '')+'#inquiry-form';
+  }
+  // Each model is listed by the property on Apartments.com; never infer the exact available unit.
+  const layoutMedia = {
+    'Plaza East': {'2:2':['plaza-2-2-apt','apartment'], '2:2.5':['plaza-2-25-town','townhouse'], '3:3':['plaza-3-3-apt','apartment'], '3:3.5':['plaza-3-35-town','townhouse'], '3:4.5':['plaza-45-guest','residence','qbJvMthwVkM','4'], '4:4.5':['plaza-45-guest','residence','qbJvMthwVkM']},
+    Summerhill: {'2:1.5':['summer-2-15','townhouse'], '2:2.5':['summer-2-25','townhouse','phpwSWAjZrc'], '3:2':['summer-3-2','townhouse'], '3:2.5':['summer-3-25','townhouse','4J8H72Tqgez'], '3:3.5':['summer-3-35','townhouse','BFm3xTciFon']}
+  };
+  function readBaths(value) {
+    const raw=String(value).normalize('NFKC').toLowerCase().slice(0,300).replace(/([1234])\s*1\s*[⁄/]\s*2/g,'$1.5');
+    const unit='(?:bath(?:room)?s?\\b|ba\\b|banos?\\b|banheiros?\\b|salles? (?:de |d[’\']?)?bains?\\b|卫生间|卫浴|浴室|卫)';
+    const m=raw.normalize('NFD').replace(/\p{M}+/gu,'').match(new RegExp('([1-4](?:[.,]5)?)\\s*[- ]?\\s*'+unit));
+    return m?.[1].replace(',','.') || '';
+  }
+  function showExactLayout(s,property,bed,baths) {
+    const data=layoutMedia[property]?.[bed+':'+baths];
+    if (!data) return null;
+    const [id,kind,model,inquiryBeds=bed]=data;
+    selectProperty(s,property);s.beds=inquiryBeds;s.stage='';
+    const href=go(properties[property].href+'#'+id,id);
+    const query=new URLSearchParams({property,bedrooms:inquiryBeds,layout:kind+'-'+baths,intent:'photos'});
+    const inquiry=(lang==='en'?'./contact.html':localized)+'?'+query+'#inquiry-form';
+    return answer(model?'This is the published layout and a representative 3D walkthrough. Ask leasing for photos of the exact home available for your dates.':'Here is the layout listing. We don’t have a verified 3D walkthrough for this layout. Ask leasing for images of the actual home.',[['tour','Request an in-person tour'],['topics','Other questions']],[
+      link(id==='summer-3-2'?'Layout details':'See this floor plan',href),
+      ...(model?[link('Open the 3D walkthrough','https://my.matterport.com/show/?m='+model)]:[]),
+      link('Ask for photos of the available home',inquiry)
+    ]);
   }
   const contact = (s,label='Open leasing inquiry') => link(label,inquiryUrl(s.property,s.beds,s.intent));
   const basicTopics = [
@@ -231,7 +262,7 @@
     if (id==='virtual') {
       s.stage='';
       return answer('You can view available 3D tours online, or ask the leasing team to arrange an in-person visit.',[['tour','Request an in-person tour'],['topics','Other questions']],
-        [link('See available 3D tours','https://www.apartments.com/plaza-east-summerhill-townhouses-ithaca-ny/przvhlr/#3dtours')]);
+        [link('See available 3D tours',go('./index.html#virtual-tours','virtual-tours'))]);
     }
     if (id==='basics') {
       s.stage='';
@@ -340,6 +371,12 @@
     const tours=is('tour',/\b(?:tour|tours|visit|visiting|showing|appointment|viewing|walk through|see a unit)\b/);
     const booking=is('booking',/\b(?:apply|application|book|booking|reserve|reservation|lease|rent an apartment|rent a townhouse)\b/);
     const compareRequested=is('compare',/\b(?:compare|difference|versus|vs)\b/);
+    const asksForMedia=/\b(?:photos?|pictures?|images?|videos?|imagenes|fotos?|fotografias?|imagens|visite 3d|visita 3d|3d|virtual|floor plans?|planos?|planta|plans?)\b|照片|图片|视频|户型图|平面图|线上|在线|虚拟/.test(q);
+    const baths=readBaths(value);
+    if (asksForMedia && bed && baths) {
+      const exact=showExactLayout(s,property||s.property,bed,baths);
+      if(exact)return exact;
+    }
     if (is('virtual',/\b(?:virtual|3d)\b/) && (tours || /3d/i.test(q))) return choose(s,'virtual');
     if (bed && !['2','3','4'].includes(bed)) {
       return answer('The published plans show 2–4 bedrooms at Plaza East and 2–3 at Summerhill. Ask leasing if you need a different arrangement.',

@@ -18,7 +18,7 @@
     },
     {
       "source": "/faq-s",
-      "destination": "/",
+      "destination": "/#faq",
       "permanent": false
     }
   ]

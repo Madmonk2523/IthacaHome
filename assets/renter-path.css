@@ -1,0 +1,41 @@
+/* Renter decision points: prices, drawings, and model tours. */
+:root{--renter-rule:#dbccb7;--renter-paper:#fbf6ec}
+.rent-note{max-width:86ch;margin:14px 0 18px;color:#534436;font-size:.91rem;line-height:1.6}
+.rent-note strong{color:#482c23}
+.rent-note a,.tour-more{color:#731f2c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.finder-row .plan-rent,.floor-row-detailed .plan-rent{display:flex;align-items:baseline;gap:.25em;margin-top:6px;color:#524235;font-variant-numeric:tabular-nums}
+.plan-rent strong{color:#5c1723;font-size:1rem}
+.plan-rent span{font-size:.78rem}
+.finder-row{min-height:86px}
+.finder-row>.plan-row-actions{justify-content:flex-end}
+.finder-row .plan-row-actions .leasing-text{white-space:normal;text-align:left}
+.plan-row-actions .tour-link,.tour-catalog .tour-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 12px;border:1px solid #8c5355;border-radius:5px;color:#671d2a;font-weight:750;font-size:.86rem;text-decoration:none;white-space:nowrap}
+.plan-row-actions .tour-link:hover,.tour-catalog .tour-link:hover{background:#671d2a;color:white}
+.finder-row:target{background:#f3e7d3;outline:2px solid #a36c35;outline-offset:4px}
+.tour-catalog{background:var(--renter-paper);padding:clamp(43px,7vw,94px) 0;border-block:1px solid var(--renter-rule)}
+.tour-catalog header{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 32px;align-items:end}
+.tour-catalog header h2{margin:0;color:#481822;font:700 clamp(1.95rem,5vw,3.75rem)/1.05 Georgia,serif;letter-spacing:-.035em}
+.tour-catalog header>p{max-width:42ch;color:#534436;margin:0;line-height:1.6}
+.tour-catalog ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin:22px 0 16px;border-block:1px solid var(--renter-rule)}
+.tour-catalog li{min-width:0;display:grid;align-content:start;gap:8px;padding:17px 14px;border-inline-start:1px solid var(--renter-rule)}
+.tour-catalog li:first-child{border-inline-start:0;padding-inline-start:0}
+.tour-catalog li>span{font-size:.78rem;color:#694b38}
+.tour-catalog li>strong{font-size:1rem;line-height:1.25;color:#481822}
+.tour-catalog li>div{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center}
+.tour-catalog li a:not(.tour-link){min-height:44px;display:inline-flex;align-items:center;font-size:.83rem;font-weight:700;color:#671d2a;text-decoration:underline;text-underline-offset:3px}
+.tour-more{display:inline-flex;align-items:center;min-height:44px;font-size:.88rem}
+@media(max-width:760px){
+ .tour-catalog ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tour-catalog li:nth-child(odd){border-inline-start:0;padding-inline-start:0}
+ .tour-catalog li:nth-child(n+3){border-top:1px solid var(--renter-rule)}
+ .tour-catalog header{grid-template-columns:1fr}
+ .finder-row:has(.plan-row-actions){flex-direction:column;align-items:flex-start;gap:5px;padding-block:13px}
+ .finder-row>.plan-row-actions{justify-content:flex-start}
+}
+@media(max-width:380px){.tour-catalog li{padding-inline:8px}.tour-catalog li>div{gap:4px 9px}}
+@media(max-width:700px){
+ .amenities-layout{grid-template-columns:minmax(0,1fr)}
+ .amenities-layout h2{font-size:clamp(2.45rem,12vw,4.875rem);overflow-wrap:anywhere}
+}
+.tour-catalog .tour-thumb{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:3px;margin-bottom:4px;background:#e5d9c9}
+@media(max-width:540px){.tour-catalog li>div{display:grid;justify-items:start;gap:2px}}

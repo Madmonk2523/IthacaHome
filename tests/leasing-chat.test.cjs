@@ -30,7 +30,7 @@ test('text maps straightforward availability, rent, location, layouts and virtua
   assert.match(interpret(s,'how much is rent?').text,/doesn’t quote prices/);
   assert.match(interpret(s,'How close to Cornell?').text,/222 Summerhill Drive/);
   assert.ok(interpret(s,'floor plans').links.every(l=>l.href.endsWith('#floorplans')));
-  assert.match(interpret(s,'Where are the 3D tours?').links[0].href,/#3dtours$/);
+  assert.match(interpret(s,'Where are the 3D tours?').links[0].href,/#virtual-tours$/);
 });
 test('four bedroom mismatch is explicit and only appropriate property proceeds',()=>{
   const s=newState();
@@ -108,4 +108,28 @@ for(const [key,s] of Object.entries(samples)) test(key+' localized suggestions, 
   assert.ok(g.choose(g.newState(),'compare').links.some(link=>link.href.endsWith(key+'.html#summerhill')));
   assert.ok(g.choose(g.newState(),'location').links.some(link=>link.href.endsWith(key+'.html#neighborhood')));
   assert.ok(g.choose(g.newState(),'basics').options.every(([topic,label])=>id(choose(newState(),'basics'),topic)[1]!==label));
+});
+
+test('a specific media question in every language keeps the correct floor plan and baths',()=>{
+ const inputs={
+   en:'Show me photos of the Summerhill 3-bedroom 2.5-bath',
+   es:'Fotos de Summerhill 3 dormitorios 2,5 baños',
+   fr:'Photos à Summerhill 3 chambres 2,5 salles de bain',
+   pt:'Fotos de Summerhill 3 quartos 2,5 banheiros',
+   zh:'请问 Summerhill 三室 2.5 卫生间有照片或 3D 看房吗？'
+ };
+ for(const [lang,input] of Object.entries(inputs)){
+   const g=createGuide(lang), answer=g.interpret(g.newState(),input);
+   assert.equal(answer.links.length,3,lang);
+   assert.match(answer.links[0].href,/#summer-3-25$/);
+   assert.equal(answer.links[1].href,'https://my.matterport.com/show/?m=4J8H72Tqgez');
+   assert.equal(unwrap(answer.links[2].href).searchParams.get('layout'),'townhouse-2.5');
+   assert.equal(unwrap(answer.links[2].href).searchParams.get('intent'),'photos');
+ }
+});
+test('a layout without a verified model does not borrow a different model',()=>{
+ const r=interpret(newState(),'Can I see photos of the Summerhill 3-bedroom 2-bath?');
+ assert.equal(r.links.length,2);
+ assert.match(r.links[0].href,/#summer-3-2$/);
+ assert.ok(r.links.every(link=>!link.href.includes('matterport')));
 });

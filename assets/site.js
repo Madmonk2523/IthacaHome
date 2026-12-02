@@ -52,7 +52,7 @@ const form=$('#inquiry-form');
 if(form){const property=form.elements.property,bedrooms=form.elements.bedrooms,feedback=$('#form-feedback'),submit=$('.form-submit');const params=new URLSearchParams(location.search);const requestedProperty=params.get('property');const prop=requestedProperty==='SummerHill'?'Summerhill':requestedProperty,bed=params.get('bedrooms');if(['Plaza East','Summerhill','Either'].includes(prop))property.value=prop;if(['2','3','4'].includes(bed))bedrooms.value=bed;
 const layout=params.get('layout');const layoutMatch=layout?.match(/^(apartment|townhouse|residence)-(1\.5|2|2\.5|3|3\.5|4\.5)$/);
 if(layoutMatch&&['2','3','4'].includes(bed)&&['Plaza East','Summerhill'].includes(prop)&&!form.elements.message.value){
- const [,kind,baths]=layoutMatch;form.elements.message.value=form.dataset.prefillLayout?form.dataset.prefillLayout.replace('{bed}',bed).replace('{bath}',baths):'I’m interested in the '+bed+'-bedroom, '+baths+'-bath '+kind+'. Could you share current rent and availability?';
+ const [,kind,baths]=layoutMatch;const template=params.get('intent')==='photos'?form.dataset.prefillPhotosLayout:form.dataset.prefillLayout;form.elements.message.value=template?template.replace('{bed}',bed).replace('{bath}',baths):'I’m interested in the '+bed+'-bedroom, '+baths+'-bath '+kind+'. Could you share current rent and availability?';
 }
 const intent=params.get('intent');
 const inquiryStarts={
