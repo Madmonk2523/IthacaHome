@@ -39,3 +39,7 @@
 }
 .tour-catalog .tour-thumb{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:3px;margin-bottom:4px;background:#e5d9c9}
 @media(max-width:540px){.tour-catalog li>div{display:grid;justify-items:start;gap:2px}}
+
+.leasing-email-note { max-width: 65ch; margin-block: .8rem 1.1rem; line-height: 1.55; }
+.leasing-email-note a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .17em; overflow-wrap: anywhere; }
+.leasing-email-note a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
