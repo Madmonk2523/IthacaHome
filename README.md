@@ -9,7 +9,6 @@ Static website for Plaza East Apartments & Townhouses and Summerhill Townhouses,
 - `/contact.html`: tour or rental inquiry and direct leasing contact.
 - `/es.html`, `/fr.html`, `/pt.html`, and `/zh.html`: Full localized rental experiences in Spanish, French, Portuguese, and Simplified Chinese. Each version includes the layout finder and drawings, photo galleries, neighborhood details, FAQ, and inquiry form.
 - `/privacy.html`: privacy information for owner review.
-- `assets/leasing-chat.js` and `assets/leasing-chat.css`: On-page guide with fixed language packs for English, Spanish, French, Portuguese and Simplified Chinese. Fixed answers run locally; questions are not sent or stored. Its inquiry links carry only an allowlisted request type and layout preferences. It does not make bookings.
 
 See [Leasing content and launch checks](LEASING-CONTENT.md) for source notes and items to confirm before a domain switch.
 
@@ -33,9 +32,8 @@ See [Leasing content and launch checks](LEASING-CONTENT.md) for source notes and
 
 ## Development
 - Serve from repo root with `python -m http.server 8000` for static pages; the API route requires Vercel to actually send emails.
-- `python build.py` validates all six pages, stylesheet/script links and photo uniqueness.
+- `python build.py` validates all ten pages, stylesheet/script links and photo uniqueness.
 - `node --check assets/site.js` validates JavaScript syntax.
-- `python build.py` regenerates the six HTML pages, sitemap, Vercel redirects and favicon from the reviewed content.
 
 ## Launch
 - Import connected GitHub repository into Vercel (static preset / no build command), or use its existing GitHub-connected Vercel project.
