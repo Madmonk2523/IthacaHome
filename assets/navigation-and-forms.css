@@ -1,8 +1,12 @@
 /* One navigation tree for every viewport and language. */
 .ih-header{position:sticky;top:0;z-index:120;background:#fbf7ee;border-bottom:1px solid #dfd0bd;color:#361118}
 .ih-header-inner{width:min(1440px,calc(100% - 40px));margin:auto;display:grid;grid-template-areas:"brand nav lang";grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 clamp(10px,1.7vw,24px);min-height:66px}
-.ih-brand{grid-area:brand;white-space:nowrap;font:500 clamp(1.13rem,1.8vw,1.48rem)/1 Georgia,serif;letter-spacing:.06em;text-decoration:none;color:#361118;display:flex;align-items:center;min-height:44px}
-.ih-brand span{color:#815316}
+.ih-brand{grid-area:brand;display:flex;align-items:center;width:max-content;max-width:100%;min-width:0;min-height:44px;padding-block:4px}
+/* Original transparent roof-and-wordmark from the Ithaca Home website. */
+.ih-original-logo{display:block;width:clamp(130px,14vw,174px);max-width:100%;height:auto}
+.footer .ih-footer-logo{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:8px 13px;background:#fbf7ee;border-radius:3px}
+.footer .ih-footer-logo .ih-original-logo{width:150px}
+@media(max-width:420px){.ih-brand .ih-original-logo{width:clamp(108px,33.5vw,137px)}}
 .ih-header .language-menu{grid-area:lang;justify-self:end}
 .ih-header .language-menu summary{padding-inline:5px}
 .ih-header .language-menu ul{z-index:4}
@@ -28,7 +32,7 @@
  .ih-menu .ih-tour{grid-column:1/-1;margin:2px 0 0}
  .ih-menu .ih-tour a{justify-content:center}
 }
-@media(max-width:360px){.ih-brand{font-size:1.03rem;letter-spacing:.025em}.ih-header .language-menu summary{padding-inline:2px}.ih-toggle{font-size:.81rem}}
+@media(max-width:360px){.ih-header .language-menu summary{padding-inline:2px}.ih-toggle{font-size:.81rem}}
 /* Keep the same form spacing and alignment across the English and localized pages. */
 .contact-grid,.ih-local-contact{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,5vw,76px)}
 .ih-local-contact{display:grid;align-items:start}
