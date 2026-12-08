@@ -6,7 +6,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 PAGES = sorted(ROOT.glob("*.html"))
-EXPECTED = {"index","plaza-east","summerhill","neighborhood","contact","privacy","es","fr","pt","zh"}
+EXPECTED = {"index","plaza-east","summerhill","neighborhood","contact","privacy","es","fr","pt","zh","hi"}
 
 class Page(HTMLParser):
     def __init__(self, file):
@@ -69,6 +69,7 @@ for path, page in pages.items():
         if target in pages and parts.fragment:
             assert unquote(parts.fragment) in pages[target].ids, f"{path.name}: missing anchor {url}"
 
-english_photos = Counter(local_target(p.file, urlsplit(url).path) for p in pages.values() if p.file.stem not in {"es","fr","pt","zh"} for url in p.photos)
+english_photos = Counter(local_target(p.file, urlsplit(url).path) for p in pages.values() if p.file.stem not in {"es","fr","pt","zh","hi"} for url in p.photos)
 assert max(english_photos.values(),default=1) == 1, "Duplicate English-site photos"
 print(f"OK: {len(pages)} pages, with local assets, internal anchors and distinct English-site photos.")
+

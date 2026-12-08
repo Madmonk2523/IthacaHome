@@ -69,21 +69,81 @@ dialog?.addEventListener('click',e=>{if(e.target===dialog)closePhoto()});dialog?
 document.addEventListener('keydown',e=>{if(!dialog?.open)return;if(e.key==='ArrowLeft'){pos=(pos-1+items.length)%items.length;renderImg()}if(e.key==='ArrowRight'){pos=(pos+1)%items.length;renderImg()}});
 // Hide missing galleries rather than substituting a repeated photograph.
 $$('.gallery-item img').forEach(im=>im.addEventListener('error',()=>{im.classList.add('image-error');im.parentElement.hidden=true}));
+// Keep only property, bedrooms, layout and intent when switching languages.
 const form=$('#inquiry-form');
-if(form){const property=form.elements.property,bedrooms=form.elements.bedrooms,feedback=$('#form-feedback'),submit=$('.form-submit');const params=new URLSearchParams(location.search);const requestedProperty=params.get('property');const prop=requestedProperty==='SummerHill'?'Summerhill':requestedProperty,bed=params.get('bedrooms');if(['Plaza East','Summerhill','Either'].includes(prop))property.value=prop;if(['2','3','4'].includes(bed))bedrooms.value=bed;
-const layout=params.get('layout');const layoutMatch=layout?.match(/^(apartment|townhouse|residence)-(1\.5|2|2\.5|3|3\.5|4\.5)$/);
-if(layoutMatch&&['2','3','4'].includes(bed)&&['Plaza East','Summerhill'].includes(prop)&&!form.elements.message.value){
- const [,kind,baths]=layoutMatch;const template=params.get('intent')==='photos'?form.dataset.prefillPhotosLayout:form.dataset.prefillLayout;form.elements.message.value=template?template.replace('{bed}',bed).replace('{bath}',baths):'I’m interested in the '+bed+'-bedroom, '+baths+'-bath '+kind+'. Could you share current rent and availability?';
-}
-const intent=params.get('intent');
+const query=new URLSearchParams(location.search);
 const inquiryStarts={
  tour:'I’d like to arrange a tour. Could you share available times and how to plan a visit?',
  availability:'Could you tell me what homes are available for my preferred move-in month?',
  prices:'Could you confirm the current rent, any fees, and which utilities are included?',
  leasing:'Could you explain the application process and next steps for renting?'
 };
-if(Object.hasOwn(inquiryStarts,intent)&&!form.elements.message.value){form.elements.message.value=form.dataset['prefill'+intent[0].toUpperCase()+intent.slice(1)]||inquiryStarts[intent]}
-const syncBedrooms=()=>{const four=bedrooms.querySelector('option[value="4"]');four.disabled=property.value==='Summerhill';if(four.disabled&&bedrooms.value==='4')bedrooms.value=''};syncBedrooms();property.addEventListener('change',syncBedrooms);
-form.addEventListener('submit',async e=>{e.preventDefault();feedback.classList.remove('success');feedback.textContent='';if(location.protocol==='file:'){feedback.textContent=form.dataset.offline||'This offline preview cannot send an inquiry. Please use the leasing email above.';return}if(!form.checkValidity()){form.reportValidity();return}const data=Object.fromEntries(new FormData(form));submit.disabled=true;submit.textContent=form.dataset.sending||'Sending…';try{const response=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json().catch(()=>({}));if(!response.ok||result?.ok!==true)throw Error(result?.error||'We could not send your message. Please email rentals@ithacahome.com instead.');feedback.classList.add('success');feedback.textContent=form.dataset.sent||'Your message has been sent. The leasing team will follow up by email.';form.reset();syncBedrooms()}catch(err){feedback.textContent=form.dataset.failed||err.message||'Unable to send. Please email rentals@ithacahome.com instead.'}finally{submit.disabled=false;submit.textContent=form.dataset.send||'Send leasing inquiry'}})}
+const layouts={
+ 'Plaza East':{'2':['apartment-2','townhouse-2.5'],'3':['apartment-3','townhouse-3.5'],'4':['residence-4.5']},
+ Summerhill:{'2':['townhouse-1.5','townhouse-2.5'],'3':['townhouse-2','townhouse-2.5','townhouse-3.5']}
+};
+const requestedProperty=query.get('property')==='SummerHill'?'Summerhill':query.get('property');
+const selectedProperty=['Plaza East','Summerhill','Either'].includes(requestedProperty)?requestedProperty:'';
+const requestedBed=query.get('bedrooms');
+const selectedBed=['2','3','4'].includes(requestedBed) && !(selectedProperty==='Summerhill'&&requestedBed==='4')?requestedBed:'';
+const selectedLayout=layouts[selectedProperty]?.[selectedBed]?.includes(query.get('layout'))?query.get('layout'):'';
+const intent=query.get('intent');
+const selectedIntent=intent==='photos'||Object.hasOwn(inquiryStarts,intent)?intent:'';
+const baseHash=location.hash;
+const languageLinks=$$('.ih-header .language-menu a[hreflang]');
+const pageName=location.pathname.split('/').pop();
+const isInquiryPage=pageName==='contact.html'||baseHash==='#inquiry-form'||Boolean(form&&(selectedProperty||selectedBed||selectedIntent));
+const replaceLocaleLinks=(property=selectedProperty,bed=selectedBed,layout=selectedLayout,inquiry=isInquiryPage,keepIntent=true)=>{
+ languageLinks.forEach(link=>{
+  const english=link.hreflang==='en',target=new URL(link.dataset.localeBase||link.href);
+  if(!link.dataset.localeBase)link.dataset.localeBase=target.href;
+  if(inquiry){
+   if(english)target.pathname=target.pathname.replace(/[^/]*$/,'contact.html');
+   if(property)target.searchParams.set('property',property);
+   if(bed)target.searchParams.set('bedrooms',bed);
+   if(layout)target.searchParams.set('layout',layout);
+   if(keepIntent&&selectedIntent)target.searchParams.set('intent',selectedIntent);
+   target.hash='inquiry-form';
+  }else{
+   const pageSections={'plaza-east.html':'#plaza-east','summerhill.html':'#summerhill','neighborhood.html':'#neighborhood','privacy.html':'#privacy'};
+   if(english&&['#plaza-east','#summerhill','#neighborhood','#privacy'].includes(baseHash))target.pathname=target.pathname.replace(/[^/]*$/,baseHash.slice(1)+'.html');
+   else if(!english&&pageSections[pageName])target.hash=pageSections[pageName];
+   else if(['#layouts','#floorplans'].includes(baseHash))target.hash=english?'floorplans':'layouts';
+   else if(['#faq','#virtual-tours'].includes(baseHash))target.hash=baseHash;
+  }
+  link.href=target.href;
+ });
+};
+replaceLocaleLinks();
+if(form){
+ const {property,bedrooms,message}=form.elements,feedback=$('#form-feedback'),submit=$('.form-submit');
+ if(selectedProperty)property.value=selectedProperty;
+ if(selectedBed)bedrooms.value=selectedBed;
+ let authored=Boolean(message.value),allowPrefill=true;
+ const syncBedrooms=()=>{
+  const four=bedrooms.querySelector('option[value="4"]');four.disabled=property.value==='Summerhill';
+  if(four.disabled&&bedrooms.value==='4')bedrooms.value='';
+ };
+ const syncInquiry=(editing=false)=>{
+  syncBedrooms();
+  const matchingLayout=allowPrefill&&property.value===selectedProperty&&bedrooms.value===selectedBed?selectedLayout:'';
+  if(!authored){
+   let prefill='';
+   if(matchingLayout){
+    const [kind,baths]=matchingLayout.split('-');
+    const template=selectedIntent==='photos'?form.dataset.prefillPhotosLayout:form.dataset.prefillLayout;
+    prefill=template?template.replace('{bed}',selectedBed).replace('{bath}',baths):'I’m interested in the '+selectedBed+'-bedroom, '+baths+'-bath '+kind+'. Could you share current rent and availability?';
+   }else if(allowPrefill&&Object.hasOwn(inquiryStarts,selectedIntent)){
+    prefill=form.dataset['prefill'+selectedIntent[0].toUpperCase()+selectedIntent.slice(1)]||inquiryStarts[selectedIntent];
+   }
+   message.value=prefill;
+  }
+  replaceLocaleLinks(property.value,bedrooms.value,matchingLayout,isInquiryPage||editing,allowPrefill&&(selectedIntent!=='photos'||Boolean(matchingLayout)));
+ };
+ message.addEventListener('input',()=>{authored=true;});
+ property.addEventListener('change',()=>syncInquiry(true));
+ bedrooms.addEventListener('change',()=>syncInquiry(true));
+ syncInquiry();
+form.addEventListener('submit',async e=>{e.preventDefault();feedback.classList.remove('success');feedback.textContent='';if(location.protocol==='file:'){feedback.textContent=form.dataset.offline||'This offline preview cannot send an inquiry. Please use the leasing email above.';return}if(!form.checkValidity()){form.reportValidity();return}const data=Object.fromEntries(new FormData(form));submit.disabled=true;submit.textContent=form.dataset.sending||'Sending…';try{const response=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json().catch(()=>({}));if(!response.ok||result?.ok!==true)throw Error(result?.error||'We could not send your message. Please email rentals@ithacahome.com instead.');feedback.classList.add('success');feedback.textContent=form.dataset.sent||'Your message has been sent. The leasing team will follow up by email.';form.reset();authored=false;allowPrefill=false;syncInquiry()}catch(err){feedback.textContent=form.dataset.failed||err.message||'Unable to send. Please email rentals@ithacahome.com instead.'}finally{submit.disabled=false;submit.textContent=form.dataset.send||'Send leasing inquiry'}})}
 $('#year')&&($('#year').textContent=new Date().getFullYear());
 })();

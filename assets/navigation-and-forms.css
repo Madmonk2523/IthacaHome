@@ -60,3 +60,9 @@
  .form-shell .form-submit{width:100%;justify-self:stretch;justify-content:center;text-align:center}
  .localized-home .residence-body{padding-inline:16px}
 }
+
+/* Keep Devanagari letterforms and vowel marks comfortably spaced. */
+:root[lang="hi"]{--font:"Noto Sans Devanagari","Nirmala UI",Mangal,system-ui,sans-serif;--display:"Noto Serif Devanagari","Kohinoor Devanagari","Nirmala UI",Mangal,serif}
+html[lang="hi"] body,html[lang="hi"] :is(h1,h2,h3,.local-nav,.ih-menu,.ih-toggle,.local-faq summary){letter-spacing:0}
+html[lang="hi"] .localized-home :is(h1,h2,h3){line-height:1.25}
+.ih-header .language-menu a[lang="hi"]{font-family:"Noto Sans Devanagari","Nirmala UI",Mangal,system-ui,sans-serif}
