@@ -70,3 +70,14 @@
 html[lang="hi"] body,html[lang="hi"] :is(h1,h2,h3,.local-nav,.ih-menu,.ih-toggle,.local-faq summary){letter-spacing:0}
 html[lang="hi"] .localized-home :is(h1,h2,h3){line-height:1.25}
 .ih-header .language-menu a[lang="hi"]{font-family:"Noto Sans Devanagari","Nirmala UI",Mangal,system-ui,sans-serif}
+
+/* Homepage leasing announcement, shared by all six languages. */
+.ih-leasing-announcement{background:#531924;color:#fffaf0;border-bottom:2px solid #c9a66b}
+.ih-leasing-announcement-inner{box-sizing:border-box;width:min(1440px,calc(100% - 40px));margin-inline:auto;padding-block:14px;display:flex;align-items:center;justify-content:space-between;gap:12px 28px}
+.ih-leasing-announcement-copy{min-width:0;overflow-wrap:anywhere}
+.ih-leasing-announcement h2{margin:0;color:#fffaf0;font:700 clamp(1rem,1.6vw,1.25rem)/1.4 var(--font,Arial,sans-serif);letter-spacing:normal}
+.ih-leasing-announcement p{margin:3px 0 0;color:#f5e5cb;font-size:.9rem;line-height:1.5}
+.ih-leasing-announcement-link{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;padding:9px 18px;border:1px solid #e4c58e;border-radius:4px;background:#f3dfb7;color:#361118;font-weight:700;font-size:.9rem;line-height:1.4;text-align:center;text-decoration:none;flex-shrink:0}
+.ih-leasing-announcement-link:hover{background:#fffaf0;color:#361118;text-decoration:underline}
+.ih-leasing-announcement-link:focus-visible{outline:2px solid #fffaf0;outline-offset:4px}
+@media(max-width:700px){.ih-leasing-announcement-inner{width:calc(100% - 32px);flex-direction:column;align-items:stretch;text-align:center;padding-block:12px;gap:10px}.ih-leasing-announcement-link{align-self:center;flex-shrink:1}}
